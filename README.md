@@ -49,7 +49,7 @@ MOF 与定量移液为按顺序完成子任务的进度率，不能混写为完�
 
 | 网页图片 | 来源 |
 | --- | --- |
-| `overview.png` | `teaser_v2.pdf` 上部三个面板：数据、模型、仿真结果 |
+| `overview.png` | `teaser.pdf` 上部三个面板：数据、模型、仿真结果 |
 | `architecture.png` | `w0_model_arch.pdf` |
 | `asynchronous-inference.png` | `teaser.pdf` 中间的慢预测／快动作面板 |
 | `egolab.png` | `egolab.pdf` |
@@ -151,7 +151,7 @@ npm run preview
 
 ## 发布到 InternRobotics 的 GitHub Pages
 
-正式网址保持为：https://internrobotics.github.io/internw0/ 。
+正式网址保持为：https://sage-physicalai.github.io/internw0/ 。
 
 | 用途 | 仓库 | 本地目录 |
 | --- | --- | --- |
@@ -170,7 +170,7 @@ npm run preview
 这些设置需要仓库管理权限，单靠 Git 推送无法修改。
 
 本源码仓库原有的 `.github/workflows/deploy-pages.yml` 继续发布
-https://internrobotics.github.io/internw0-page/ ，用于检查源码更新。
+https://sage-physicalai.github.io/internw0-page/ ，用于检查源码更新。
 它只负责该预览地址；正式主页由模型仓库的工作流单独发布。
 
 ### 后续更新
