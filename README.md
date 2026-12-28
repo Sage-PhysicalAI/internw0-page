@@ -15,18 +15,18 @@ InternW0 模型发布主页。保留 A15 模板的蓝色主题、深浅色切换
 | Make Sandwich | `-audio/1.mp4` | `public/videos/demos/make-sandwich.mp4` | 1 分 51 秒 |
 | Pick Industrial Parts | `-audio/2.mp4` | `public/videos/demos/pick-industrial-parts.mp4` | 45 秒 |
 | Sort Tubes | `-audio/3.mp4` | `public/videos/demos/sort-tubes.mp4` | 47 秒 |
-| MoF / Flask placement | A004C048_260910WY.mp4 | `public/videos/demos/A004C048_260910WY.mp4` | 53 秒 |
-| MoF / Stopper insertion & stirring | A004C049_260910YW.mp4 | `public/videos/demos/A004C049_260910YW.mp4` | 59 秒 |
+| MOF / Flask placement | A004C048_260910WY.mp4 | `public/videos/demos/A004C048_260910WY.mp4` | 53 秒 |
+| MOF / Stopper insertion & stirring | A004C049_260910YW.mp4 | `public/videos/demos/A004C049_260910YW.mp4` | 59 秒 |
 | Quantitative Pipetting | `-audio/飞书20260924-144701.mp4` | `public/videos/demos/quantitative-pipetting.mp4` | 45 秒 |
 
-主视频、日常／工业操作三个视频和定量移液视频从工作区的 `-audio/` 导入，MoF 素材来自 `Videos/`；原始素材保持不变。
+主视频、日常／工业操作三个视频和定量移液视频从工作区的 `-audio/` 导入，MOF 素材来自 `Videos/`；原始素材保持不变。
 网页视频使用 H.264。主视频为 1080p、30 fps，保留 AAC 音轨；日常／工业操作三个视频为 1080p、25 fps，均无音轨。
-MoF 两段视频为 1080p、50 fps，保留原有音轨。
+MOF 两段视频为 1080p、50 fps，保留原有音轨。
 定量移液视频为 1080p，保留来源的 60 fps、完整时长与 AAC 音轨。
 所有视频启用 MP4 faststart、附带 JPEG 封面。网页运行仅依赖本项目的 `public/`，不读取外部素材目录。
 本次替换的四段视频及封面链接带有 `?v=20260924`，避免浏览器复用旧素材缓存。
 定量移液的新视频与封面使用 `?v=20260924-144701`。
-主视频点击播放；六个 Demo 分为日常／工业操作、MoF 和定量移液三组，静音自动循环，并保留播放控件。
+主视频点击播放；六个 Demo 分为日常／工业操作、MOF 和定量移液三组，静音自动循环，并保留播放控件。
 桌面端分别为三列、两列、单列居中，手机端均为单列。
 
 ## 报告内容与图片来源
@@ -35,21 +35,21 @@ MoF 两段视频为 1080p、50 fps，保留原有音轨。
 | --- | --- |
 | 标题、简介、训练／推理 | 标题、摘要和第 2 节 |
 | 数据来源与 EgoLab | 第 3 节、表 1、图 3 |
-| LIBERO、RoboTwin Full、Clean2Random | 第 4 节、表 2–4 |
+| LIBERO、RoboTwin Full、Clean2Random | 第 4 节、表 2、4、5 |
 | 小规模数据消融 | 第 4.2.3 节、图 4；约 50 小时机器人数据加约 50 小时 EgoLab |
-| 实机结果和子任务详情 | 第 5 节、表 5–7 |
+| 实机结果和子任务详情 | 第 5 节、表 6–8 |
 | 动作更新效率 | 第 6 节、图 7；RTX 5090D，关键路径不含异步视频预测 |
 
 报告只提供 LIBERO 和 RoboTwin 两类仿真基准，网页不再沿用 A15 的其他评测占位行。
 数据区的 InternVLA-M1 多模态共训占位表改为报告明确提供的 EgoLab 视频监督表。
 实机结果中，Make Sandwich 为整段任务成功率，零件与试管为对象级成功率，
-MoF 与定量移液为按顺序完成子任务的进度率，不能混写为完整任务成功率。
+MOF 与定量移液为按顺序完成子任务的进度率，不能混写为完整任务成功率。
 
 所有报告图片均从原始 PDF 渲染为 PNG，位于 `public/images/report/`，不依赖源材料目录。
 
 | 网页图片 | 来源 |
 | --- | --- |
-| `overview.png` | `teaser.pdf` 上部三个面板：数据、模型、仿真结果 |
+| `overview.png` | `teaser_v2.pdf` 上部三个面板：数据、模型、仿真结果 |
 | `architecture.png` | `w0_model_arch.pdf` |
 | `asynchronous-inference.png` | `teaser.pdf` 中间的慢预测／快动作面板 |
 | `egolab.png` | `egolab.pdf` |
@@ -58,7 +58,7 @@ MoF 与定量移液为按顺序完成子任务的进度率，不能混写为完�
 | `egolab-ablation.png` | `ego_ablation.pdf` |
 | `qualitative-comparison.png` | `failure_cases.pdf`，去除页边空白 |
 
-源总览图的实机柱状图将 π0.5 的 MoF 数值写为 51.6，而最新报告表 5、表 6 和正文为 50.2，
+源总览图的实机柱状图将 π0.5 的 MOF 数值写为 51.6，而最新报告表 6、表 7 和正文为 50.2，
 且图标题将成功率和进度率统一标作成功率。因此首页不采用该图下方的实机结果面板；
 实机结果在网页表格中按最新报告展示，源 PDF 本身未修改。
 
@@ -94,7 +94,7 @@ npm run dev
 | `introVideo` | 介绍视频及封面 |
 | `dataTables`、`benchmarkResults` | 数据来源表及评测汇总、对比结果 |
 | `realWorldTasks`、`experimentGroups` | 实验说明和三组视频网格 |
-| `realWorldResults`、`subtaskResults` | 实机结果总表，以及可展开的 MoF／移液子任务结果 |
+| `realWorldResults`、`subtaskResults` | 实机结果总表，以及可展开的 MOF／移液子任务结果 |
 | `bibtex` | 引用内容 |
 
 素材放入 `public/images/`、`public/videos/`、`public/paper/`。
@@ -120,7 +120,7 @@ export const introVideo: VideoAsset = {
 };
 ```
 
-日常／工业操作、MoF 和定量移液三组均已接入视频。后续替换素材时，在
+日常／工业操作、MOF 和定量移液三组均已接入视频。后续替换素材时，在
 `experimentGroups` 中修改对应视频和封面路径。
 
 评测表已填入报告结果；更新 `benchmarkResults` 时保留每组唯一 `id`，

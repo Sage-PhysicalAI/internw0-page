@@ -115,7 +115,7 @@ export const heroActions: { label: string; href: string | null }[] = [
   }
 ];
 
-// Tables 2–4 and Section 6.1. Policy update rate excludes asynchronous video prediction.
+// Tables 2, 4, 5 and Section 6.1. Policy update rate excludes asynchronous video prediction.
 export const stats = [
   {
     "id": "libero",
@@ -160,7 +160,7 @@ export const figures: Record<"teaser" | "dataRecipe" | "realWorldTasks" | "model
     "src": "/images/report/real-world-tasks.png",
     "width": 3135,
     "height": 475,
-    "alt": "Five real-world tasks: Make Sandwich, Pick Industrial Parts, Sort Tubes, MoF Experiments, and Quantitative Pipetting"
+    "alt": "Five real-world tasks: Make Sandwich, Pick Industrial Parts, Sort Tubes, MOF Experiments, and Quantitative Pipetting"
   },
   "modelTraining": {
     "src": "/images/report/architecture.png",
@@ -211,12 +211,12 @@ export const sections = {
   "model": {
     "title": "Asynchronous video–action modeling with contact-aware control",
     "lead": "InternW0 uses a mixture-of-transformers backbone with separate video and action experts. Observation-conditioned context routing keeps longer-horizon predictions useful as new visual and physical feedback arrives.",
-    "trainingDescription": "Joint video–action flow matching learns future visual dynamics and continuous control. A frozen Wan VAE encodes video, while a frozen DINOv3 encoder supplies current visual observations. Robot trajectories supervise both experts; egocentric videos train the video pathway without action labels. Domain-specific interfaces and soft prompts support heterogeneous embodiments, with force and tactile channels added during contact-aware post-training.",
+    "trainingDescription": "Joint video–action flow matching learns future visual dynamics and continuous control. A frozen Wan VAE encodes video, while a frozen DINOv3 encoder supplies current visual observations. Robot trajectories supervise both experts; egocentric videos train the video pathway without action labels. Domain-specific interfaces and soft prompts support heterogeneous embodiments, with force history and wrench prediction added during contact-aware post-training.",
     "inferenceDescription": "Predict slowly, act quickly. The video expert refreshes longer-horizon predictions asynchronously and caches layerwise keys and values. For each action chunk, the latest observation routes and adapts that context before the lightweight action expert generates control. New observations can therefore revise subsequent actions without rerunning the full video predictor at every update."
   },
   "data": {
-    "title": "7,233.5 hours across 25 training domains",
-    "lead": "Seven datasets combine real-robot trajectories, simulated manipulation, and egocentric laboratory video. A unified 37-dimensional state–action interface and validity masks accommodate different embodiments, while square-root domain sampling balances the training mixture.",
+    "title": "7,163.2 hours across 24 training domains",
+    "lead": "Six datasets combine real-robot trajectories, simulated manipulation, and egocentric laboratory video. A unified 37-dimensional state–action interface and validity masks accommodate different embodiments, while square-root domain sampling balances the training mixture.",
     "figureCaption": "EgoLab contributes 275.4 hours of egocentric laboratory video, covering instrument handling, liquid transfer, mixing, and other wet-lab activities. Reconstructed hand trajectories support filtering; pretraining uses the video-only pathway."
   },
   "benchmarks": {
@@ -226,12 +226,12 @@ export const sections = {
     "ablationTitle": "Egocentric video improves transfer",
     "ablationCaption": "In a limited-data ablation using about 50 hours of robot data, adding about 50 hours of EgoLab improves randomized-scene success from 13.73% to 21.97% (+8.24 percentage points). These ablation results use a smaller corpus than the main Clean2Random result.",
     "efficiencyTitle": "Efficient action updates",
-    "efficiencyCaption": "InternW0 takes 60.73 ms per critical-path action update on RTX 5090D, corresponding to a maximum model-side update rate of 16.47 Hz and a 3.13× speedup over Fast-WAM. This measurement includes observation encoding, context routing, and action denoising; asynchronous video-plan generation is excluded."
+    "efficiencyCaption": "InternW0 takes 60.73 ms per critical-path action update on RTX 5090D, corresponding to a maximum model-side update rate of 16.47 Hz and a 3.13× speedup over Fast-WAM. The Fast-WAM value is its official one, measured on an RTX 5090D V2. This measurement includes observation encoding, context routing, and action denoising; asynchronous video-plan generation is excluded."
   },
   "experiments": {
     "title": "From everyday manipulation to scientific workflows",
     "lead": "Five real-world tasks test instruction following, object discrimination, long-horizon coordination, and contact-aware tool use. Four use a dual-arm platform; quantitative pipetting uses a 20-DoF dexterous hand on a 7-DoF arm with hybrid force–position control.",
-    "figureCaption": "The real-world suite spans Make Sandwich, Pick Industrial Parts, Sort Tubes, MoF Experiments, and Quantitative Pipetting.",
+    "figureCaption": "The real-world suite spans Make Sandwich, Pick Industrial Parts, Sort Tubes, MOF Experiments, and Quantitative Pipetting.",
     "comparisonCaption": "Qualitative comparisons on pouring (top) and pipette tip attachment (bottom). InternW0 aligns the tool before contact-rich execution and uses force feedback to adapt contact, while the illustrated baseline rollouts show misalignment."
   }
 };
@@ -240,7 +240,7 @@ export const sections = {
 export const dataTables: ReportTable[] = [
   {
     "id": "robot-data",
-    "caption": "Robot manipulation data mixture. Six robot datasets supply state–action supervision; domain counts distinguish data sources and configurations rather than unique robot morphologies.",
+    "caption": "Robot manipulation data mixture. Five robot datasets supply state–action supervision; domain counts distinguish data sources and configurations rather than unique robot morphologies.",
     "columns": [
       "Source",
       "Type",
@@ -287,15 +287,6 @@ export const dataTables: ReportTable[] = [
       },
       {
         "cells": [
-          "MolmoAct",
-          "Real",
-          "1",
-          "70.3",
-          "3,424"
-        ]
-      },
-      {
-        "cells": [
           "RoboDojo",
           "Simulated",
           "1",
@@ -307,7 +298,7 @@ export const dataTables: ReportTable[] = [
   },
   {
     "id": "egocentric-data",
-    "caption": "Egocentric video supervision from EgoLab. Together with the robot datasets, the full mixture contains 811,969 episodes across 25 training domains.",
+    "caption": "Egocentric video supervision from EgoLab. Together with the robot datasets, the full mixture contains 808,545 episodes across 24 training domains.",
     "columns": [
       "Source",
       "Hours",
@@ -327,14 +318,14 @@ export const dataTables: ReportTable[] = [
   }
 ];
 
-// Tables 2–4. Each comparison retains its original evaluation protocol.
+// Tables 2, 4 and 5. Each comparison retains its original evaluation protocol.
 export const benchmarkResults: BenchmarkResult[] = [
   {
     "id": "libero",
     "benchmark": "LIBERO",
     "metric": "Average success rate",
     "value": "98.6%",
-    "detailCaption": "LIBERO Full setting (Table 2). Success rates (%) over four task suites; InternW0 is evaluated with 50 rollouts per task across all 40 tasks.",
+    "detailCaption": "Success rates (%) over four task suites; InternW0 is evaluated with 50 rollouts per task across all 40 tasks.",
     "detailColumns": [
       "Method",
       "Spatial",
@@ -352,6 +343,16 @@ export const benchmarkResults: BenchmarkResult[] = [
           "94.4",
           "88.4",
           "94.4"
+        ]
+      },
+      {
+        "cells": [
+          "InternVLA-M1",
+          "98.0",
+          "99.0",
+          "93.8",
+          "92.6",
+          "95.9"
         ]
       },
       {
@@ -386,22 +387,12 @@ export const benchmarkResults: BenchmarkResult[] = [
       },
       {
         "cells": [
-          "InternVLA-M1",
-          "98.0",
-          "99.0",
-          "93.8",
-          "92.6",
-          "95.9"
-        ]
-      },
-      {
-        "cells": [
-          "Xiaomi-Robotics-0",
-          "98.8",
+          "Fast-WAM",
+          "98.2",
           "100.0",
-          "98.8",
-          "97.2",
-          "98.7"
+          "97.0",
+          "95.2",
+          "97.6"
         ]
       },
       {
@@ -416,6 +407,26 @@ export const benchmarkResults: BenchmarkResult[] = [
       },
       {
         "cells": [
+          "X-VLA",
+          "98.2",
+          "98.6",
+          "97.8",
+          "97.6",
+          "98.1"
+        ]
+      },
+      {
+        "cells": [
+          "EO-1",
+          "99.7",
+          "99.8",
+          "99.2",
+          "94.8",
+          "98.2"
+        ]
+      },
+      {
+        "cells": [
           "LingBot-VA",
           "98.5",
           "99.6",
@@ -426,12 +437,22 @@ export const benchmarkResults: BenchmarkResult[] = [
       },
       {
         "cells": [
-          "Fast-WAM",
-          "98.2",
+          "Xiaomi-Robotics-0",
+          "98.8",
           "100.0",
-          "97.0",
-          "95.2",
-          "97.6"
+          "98.8",
+          "97.2",
+          "98.7"
+        ]
+      },
+      {
+        "cells": [
+          "UniWAM",
+          "99.6",
+          "99.6",
+          "99.2",
+          "98.4",
+          "99.2"
         ]
       },
       {
@@ -452,7 +473,7 @@ export const benchmarkResults: BenchmarkResult[] = [
     "benchmark": "RoboTwin 2.0-Full",
     "metric": "Average success rate",
     "value": "93.12%",
-    "detailCaption": "Full setting (Table 3). Models are post-trained with clean and randomized demonstrations and evaluated in both settings. Values are success rates (%).",
+    "detailCaption": "Full setting. Models are post-trained with clean and randomized demonstrations and evaluated in both settings. InternW0 uses 100 rollouts per task and split. Values are success rates (%).",
     "detailColumns": [
       "Method",
       "Clean",
@@ -479,9 +500,9 @@ export const benchmarkResults: BenchmarkResult[] = [
       {
         "cells": [
           "ABot-M0",
-          "81.20",
-          "80.40",
-          "80.80"
+          "86.06",
+          "85.08",
+          "85.57"
         ]
       },
       {
@@ -503,9 +524,9 @@ export const benchmarkResults: BenchmarkResult[] = [
       {
         "cells": [
           "LingBot-VA",
-          "92.90",
-          "91.50",
-          "92.20"
+          "92.93",
+          "91.55",
+          "92.24"
         ]
       },
       {
@@ -548,7 +569,7 @@ export const benchmarkResults: BenchmarkResult[] = [
     "benchmark": "RoboTwin 2.0-Clean2Random",
     "metric": "Average success rate",
     "value": "75.60%",
-    "detailCaption": "Clean2Random setting (Table 4). Post-training uses only clean demonstrations; randomized scenes are unseen during adaptation. Values are success rates (%).",
+    "detailCaption": "Clean2Random setting. Post-training uses only clean demonstrations; randomized scenes are unseen during adaptation. InternW0 uses 15 rollouts per task and split with a 25 Hz fixed-period controller. Baselines are from the official RoboTwin 2.0 leaderboard, except OpenWAM-α and Qwen-RobotManip, which are from the OpenWAM report. Values are success rates (%).",
     "detailColumns": [
       "Method",
       "Clean",
@@ -558,65 +579,97 @@ export const benchmarkResults: BenchmarkResult[] = [
     "detailRows": [
       {
         "cells": [
+          "AHA-WAM",
+          "64.32",
+          "3.20",
+          "33.76"
+        ]
+      },
+      {
+        "cells": [
           "Fast-WAM",
-          "77.8",
-          "1.9",
-          "39.9"
+          "77.76",
+          "1.92",
+          "39.84"
         ]
       },
       {
         "cells": [
           "X-VLA",
-          "68.0",
-          "20.9",
-          "44.5"
+          "67.96",
+          "20.95",
+          "44.46"
         ]
       },
       {
         "cells": [
           "X-WAM",
-          "70.0",
-          "25.8",
-          "47.9"
+          "69.98",
+          "25.84",
+          "47.91"
         ]
       },
       {
         "cells": [
           "Spatial Forcing",
-          "77.2",
-          "26.7",
-          "52.0"
+          "77.18",
+          "26.74",
+          "51.96"
         ]
       },
       {
         "cells": [
           "π0.5",
-          "70.7",
-          "46.0",
-          "58.4"
+          "70.66",
+          "46.00",
+          "58.33"
         ]
       },
       {
         "cells": [
           "4D-WAM",
-          "81.5",
-          "41.8",
-          "61.6"
+          "81.50",
+          "41.80",
+          "61.65"
         ]
       },
       {
         "cells": [
           "GigaBrain-0.7",
-          "66.8",
-          "67.9",
-          "67.3"
+          "66.80",
+          "67.92",
+          "67.36"
+        ]
+      },
+      {
+        "cells": [
+          "OpenWAM-α",
+          "89.4",
+          "48.7",
+          "69.0"
+        ]
+      },
+      {
+        "cells": [
+          "UniWAM",
+          "75.12",
+          "67.56",
+          "71.34"
+        ]
+      },
+      {
+        "cells": [
+          "Qwen-RobotManip",
+          "84.7",
+          "69.4",
+          "77.1"
         ]
       },
       {
         "cells": [
           "InternW0",
           "83.20",
-          "68.0",
+          "68.00",
           "75.60"
         ],
         "highlight": true
@@ -643,7 +696,7 @@ export const realWorldTasks = [
   },
   {
     "id": "mof",
-    "title": "MoF Experiments",
+    "title": "MOF Experiments",
     "body": "Complete 15 ordered subtasks for solution preparation, including pouring, funnel removal, flask transfer, stopper insertion, and stirring."
   },
   {
@@ -653,16 +706,16 @@ export const realWorldTasks = [
   }
 ];
 
-// Table 5. Ordered-subtask progress is distinct from episode success.
+// Table 6. Ordered-subtask progress is distinct from episode success.
 export const realWorldResults: ReportTable = {
   "id": "real-world-results",
-  "caption": "Results over 15 trials per task with randomized initial object poses (Table 5). Sandwich uses episode success rate; parts and tubes use object-level success rate. MoF and pipetting use ordered-subtask progress rate, with the same VLM for subtask generation across methods. All values are percentages.",
+  "caption": "Results over 15 trials per task with randomized initial object poses. Sandwich uses episode success rate; parts and tubes use object-level success rate. MOF and pipetting use ordered-subtask progress rate, with the same VLM for subtask generation across methods. All values are percentages.",
   "columns": [
     "Method",
     "Make Sandwich · SR",
     "Pick Industrial Parts · SR",
     "Sort Tubes · SR",
-    "MoF · Progress",
+    "MOF · Progress",
     "Pipetting · Progress"
   ],
   "rows": [
@@ -700,11 +753,11 @@ export const realWorldResults: ReportTable = {
   ]
 };
 
-// Tables 6–7. Percentages are transcribed from the latest report tables.
+// Tables 7–8. Percentages are transcribed from the latest report tables.
 export const subtaskResults: (ReportTable & { title: string })[] = [
   {
     "id": "mof-subtasks",
-    "caption": "Subtask success rates and overall progress rate (%) from Table 6. Overall progress is the fraction of subtasks completed correctly and in order.",
+    "caption": "Subtask success rates and overall progress rate (%). Overall progress is the fraction of subtasks completed correctly and in order.",
     "columns": [
       "Subtask",
       "π0.5",
@@ -842,11 +895,11 @@ export const subtaskResults: (ReportTable & { title: string })[] = [
         "highlight": true
       }
     ],
-    "title": "MoF Experiments — subtask results"
+    "title": "MOF Experiments — subtask results"
   },
   {
     "id": "pipetting-subtasks",
-    "caption": "Subtask success rates and overall progress rate (%) from Table 7. Contact-aware post-training combines force history with visual and proprioceptive observations.",
+    "caption": "Subtask success rates and overall progress rate (%). Contact-aware post-training combines force history with visual and proprioceptive observations.",
     "columns": [
       "Subtask",
       "π0.5",
@@ -958,8 +1011,8 @@ export const experimentGroups: ExperimentGroup[] = [
   },
   {
     "id": "mof-experiments",
-    "title": "MoF Experiments",
-    "description": "Close-up views of flask placement, stopper insertion, and stirrer operation within the 15-stage solution-preparation workflow.",
+    "title": "MOF Experiments",
+    "description": "Close-up views of flask placement, stopper insertion, and stirrer operation within the 15-step solution-preparation workflow.",
     "columns": 2,
     "videos": [
       {
