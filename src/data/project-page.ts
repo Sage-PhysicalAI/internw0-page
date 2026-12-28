@@ -139,7 +139,7 @@ export const stats = [
     "id": "policy-rate",
     "value": "16.47 Hz",
     "label": "Model-side policy updates",
-    "detail": "60.73 ms per action update on RTX 5090D; video prediction runs asynchronously."
+    "detail": "60.73 ms per action update on RTX 5090D, with the video planner running asynchronously on a second GPU."
   }
 ];
 
@@ -224,13 +224,13 @@ export const sections = {
     "lead": "LIBERO evaluates 40 single-arm tasks across spatial, object, goal, and long-horizon suites. RoboTwin 2.0 covers 50 bimanual tasks, with Full and Clean2Random protocols separating in-domain adaptation from generalization to unseen randomized scenes.",
     "caption": "Success rates are reported in percent. Click a benchmark row to view the full comparison and evaluation setting.",
     "ablationTitle": "Egocentric video improves transfer",
-    "ablationCaption": "In a limited-data ablation using about 50 hours of robot data, adding about 50 hours of EgoLab improves randomized-scene success from 13.73% to 21.97% (+8.24 percentage points). These ablation results use a smaller corpus than the main Clean2Random result.",
+    "ablationCaption": "In a limited-data ablation using about 50 hours of robot data, adding about 50 hours of EgoLab improves randomized-scene success from 13.73% to 21.97% (+8.24 percentage points). Both pretrained variants are trained for the same number of epochs, so the joint variant also sees about twice as many pretraining hours and takes more optimization steps. These ablation results use a smaller corpus than the main Clean2Random result.",
     "efficiencyTitle": "Efficient action updates",
-    "efficiencyCaption": "InternW0 takes 60.73 ms per critical-path action update on RTX 5090D, corresponding to a maximum model-side update rate of 16.47 Hz and a 3.13× speedup over Fast-WAM. The Fast-WAM value is its official one, measured on an RTX 5090D V2. This measurement includes observation encoding, context routing, and action denoising; asynchronous video-plan generation is excluded."
+    "efficiencyCaption": "InternW0 takes 60.73 ms per critical-path action update on RTX 5090D with the video planner on a second GPU, corresponding to a maximum model-side update rate of 16.47 Hz and a 3.13× speedup over the official Fast-WAM latency. The Fast-WAM value is its official one, measured on an RTX 5090D V2 without the same implementation optimizations. This measurement includes observation encoding, context routing, and action denoising; asynchronous video-plan generation is excluded."
   },
   "experiments": {
     "title": "From everyday manipulation to scientific workflows",
-    "lead": "Five real-world tasks test instruction following, object discrimination, long-horizon coordination, and contact-aware tool use. Four use a dual-arm platform; quantitative pipetting uses a 20-DoF dexterous hand on a 7-DoF arm with hybrid force–position control.",
+    "lead": "Five real-world tasks test instruction following, object discrimination, long-horizon coordination, and contact-aware tool use. Make Sandwich and Pick Industrial Parts use an ARX Lift2 dual-arm robot, Sort Tubes and MOF Experiments use an ARX AC-One dual-arm robot, and quantitative pipetting uses a 20-DoF dexterous hand on a 7-DoF arm with hybrid force–position control.",
     "figureCaption": "The real-world suite spans Make Sandwich, Pick Industrial Parts, Sort Tubes, MOF Experiments, and Quantitative Pipetting.",
     "comparisonCaption": "Qualitative comparisons on pouring (top) and pipette tip attachment (bottom). InternW0 aligns the tool before contact-rich execution and uses force feedback to adapt contact, while the illustrated baseline rollouts show misalignment."
   }
@@ -709,7 +709,7 @@ export const realWorldTasks = [
 // Table 6. Ordered-subtask progress is distinct from episode success.
 export const realWorldResults: ReportTable = {
   "id": "real-world-results",
-  "caption": "Results over 15 trials per task with randomized initial object poses. Sandwich uses episode success rate; parts and tubes use object-level success rate. MOF and pipetting use ordered-subtask progress rate, with the same VLM for subtask generation across methods. All values are percentages.",
+  "caption": "Results over 15 trials per task with randomized initial object poses. Sandwich uses episode success rate; parts and tubes use object-level success rate (81 parts and 45 tubes per method). For each task, all methods are post-trained on the same demonstrations: 650 for Make Sandwich, 270 for Pick Industrial Parts, 80 for Sort Tubes, 350 for MOF Experiments, and 100 for Quantitative Pipetting. MOF and pipetting use ordered-subtask progress rate, with the same VLM for subtask generation across methods. All values are percentages.",
   "columns": [
     "Method",
     "Make Sandwich · SR",
