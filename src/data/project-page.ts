@@ -159,19 +159,19 @@ export const figures: Record<"teaser" | "dataRecipe" | "realWorldTasks" | "model
   "realWorldTasks": {
     "src": "/images/report/real-world-tasks.png",
     "width": 3135,
-    "height": 475,
+    "height": 434,
     "alt": "Five real-world tasks: Make Sandwich, Pick Industrial Parts, Sort Tubes, MOF Experiments, and Quantitative Pipetting"
   },
   "modelTraining": {
     "src": "/images/report/architecture.png",
     "width": 2600,
-    "height": 1734,
+    "height": 1498,
     "alt": "InternW0 video and action experts coupled through observation-conditioned context routing"
   },
   "modelInference": {
     "src": "/images/report/asynchronous-inference.png",
-    "width": 1385,
-    "height": 1295,
+    "width": 1392,
+    "height": 1293,
     "alt": "InternW0 asynchronous inference: a slow video expert guides a fast action expert through context routing"
   },
   "efficiency": {
